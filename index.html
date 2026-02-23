@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كتابة مقطع تفسيري – ماذا أعرف عن؟</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap');
+
+  :root {
+    --primary: #1a6b4a;
+    --primary-light: #2a9465;
+    --primary-dark: #0f4530;
+    --accent: #e8a020;
+    --accent-light: #f5c355;
+    --sea: #1b7fa8;
+    --sea-light: #2fa8d8;
+    --sand: #f5e6c8;
+    --sand-dark: #e8d0a0;
+    --white: #ffffff;
+    --text: #1a2035;
+    --text-light: #4a5568;
+    --bg: #f0f7f4;
+    --card-bg: #ffffff;
+    --success: #27ae60;
+    --error: #e74c3c;
+    --shadow: 0 8px 32px rgba(26,107,74,0.12);
+    --shadow-hover: 0 16px 48px rgba(26,107,74,0.22);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--sea) 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .header-waves {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: var(--bg);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .header-content {
+    position: relative; z-index: 1;
+    padding: 40px 32px 80px;
+    text-align: center;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--accent-light);
+    padding: 6px 20px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-family: 'Amiri', serif;
+    color: white;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .header-sub {
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    font-weight: 400;
+  }
+  .header-meta {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .header-meta span {
+    background: rgba(255,255,255,0.12);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+  }
+
+  /* ===== NAV TABS ===== */
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px 16px 0;
+    flex-wrap: wrap;
+  }
+  .nav-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    background: white;
+    color: var(--text-light);
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .nav-tab:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .nav-tab.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border-color: var(--primary-dark);
+    box-shadow: 0 4px 16px rgba(26,107,74,0.35);
+  }
+  .nav-tab .icon { font-size: 18px; }
+
+  /* ===== SECTIONS ===== */
+  .section { display: none; padding: 32px 16px 60px; max-width: 960px; margin: 0 auto; }
+  .section.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(26,107,74,0.08);
+  }
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title .num {
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    color: white;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* ===== INTRO BOX ===== */
+  .intro-box {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: white;
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .intro-box::after {
+    content: '🐟';
+    position: absolute;
+    left: 20px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 72px;
+    opacity: 0.15;
+  }
+  .intro-box h2 {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .intro-box p { font-size: 14px; opacity: 0.9; line-height: 1.8; }
+
+  /* ===== INFO TABLE ===== */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .info-table th {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .info-table td {
+    padding: 14px 16px;
+    text-align: center;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(26,107,74,0.08);
+    vertical-align: middle;
+  }
+  .info-table tr:nth-child(even) td { background: rgba(26,107,74,0.04); }
+  .info-table tr:last-child td { border-bottom: none; }
+  .info-table td:first-child { font-weight: 700; color: var(--primary-dark); }
+  .value-chip {
+    display: inline-block;
+    background: var(--sand);
+    border: 1px solid var(--sand-dark);
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-dark);
+  }
+
+  /* ===== WRITING AREA ===== */
+  .text-display {
+    background: linear-gradient(180deg, #fffdf8 0%, #fafff8 100%);
+    border: 2px solid rgba(26,107,74,0.15);
+    border-radius: 16px;
+    padding: 28px;
+    font-family: 'Amiri', serif;
+    font-size: 19px;
+    line-height: 2.2;
+    color: var(--text);
+    position: relative;
+    box-shadow: inset 0 2px 8px rgba(26,107,74,0.04);
+  }
+  .text-display::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--primary), var(--accent));
+    border-radius: 0 16px 16px 0;
+  }
+  .text-section-label {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    margin-bottom: 12px;
+  }
+  .highlight-green { color: var(--primary-dark); font-weight: 700; }
+  .highlight-sea { color: var(--sea); font-weight: 700; }
+  .highlight-num { 
+    background: var(--accent-light);
+    color: var(--primary-dark);
+    padding: 0 4px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  /* ===== SEA CREATURES VISUAL ===== */
+  .creature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .creature-card {
+    background: linear-gradient(160deg, #e8f5f0, #d0ece4);
+    border: 2px solid rgba(26,107,74,0.15);
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .creature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--primary); }
+  .creature-card .emoji { font-size: 42px; margin-bottom: 10px; display: block; }
+  .creature-card .name { font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+  .creature-card .name-en { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+  .creature-card .badge {
+    position: absolute; top: 8px; left: 8px;
+    background: var(--primary);
+    color: white;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-question {
+    background: linear-gradient(135deg, #f0f9f5, #e8f5f0);
+    border: 2px solid rgba(26,107,74,0.12);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .quiz-q-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 16px;
+    line-height: 1.8;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .quiz-q-num {
+    background: var(--primary);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 500px) { .quiz-options { grid-template-columns: 1fr; } }
+  .quiz-option {
+    background: white;
+    border: 2px solid rgba(26,107,74,0.15);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: right;
+    display: flex; align-items: center; gap: 10px;
+    color: var(--text);
+  }
+  .quiz-option:hover { border-color: var(--primary); background: #f0faf5; transform: translateX(-2px); }
+  .quiz-option.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+  .quiz-option.wrong { background: #f8d7da; border-color: var(--error); color: #721c24; }
+  .quiz-option .opt-letter {
+    background: var(--sand);
+    color: var(--primary-dark);
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 900;
+    flex-shrink: 0;
+  }
+  .quiz-option.correct .opt-letter { background: var(--success); color: white; }
+  .quiz-option.wrong .opt-letter { background: var(--error); color: white; }
+  .quiz-feedback {
+    margin-top: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    display: none;
+  }
+  .quiz-feedback.show { display: flex; align-items: center; gap: 8px; }
+  .quiz-feedback.success { background: #d4edda; color: #155724; }
+  .quiz-feedback.fail { background: #f8d7da; color: #721c24; }
+
+  .fill-input {
+    border: 2px solid rgba(26,107,74,0.2);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    background: white;
+    width: 100%;
+    text-align: right;
+    margin-top: 10px;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .fill-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26,107,74,0.12); }
+  .fill-input.correct { border-color: var(--success); background: #d4edda; }
+  .fill-input.wrong { border-color: var(--error); background: #f8d7da; }
+
+  .check-btn {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.25s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .check-btn:hover { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,107,74,0.3); }
+
+  /* ===== SCORE BAR ===== */
+  .score-bar {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .score-info { font-size: 14px; color: var(--text-light); font-weight: 600; }
+  .score-val {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--primary);
+  }
+  .score-progress {
+    flex: 1;
+    height: 10px;
+    background: var(--sand);
+    border-radius: 10px;
+    min-width: 120px;
+    overflow: hidden;
+  }
+  .score-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    border-radius: 10px;
+    transition: width 0.5s ease;
+  }
+
+  /* ===== TURTLE SECTION ===== */
+  .turtle-intro {
+    background: linear-gradient(135deg, #0a4a6e, var(--sea));
+    color: white;
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .turtle-intro::after {
+    content: '🐢';
+    position: absolute;
+    left: 16px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 80px;
+    opacity: 0.15;
+  }
+  .turtle-intro h2 {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .turtle-intro p { font-size: 14px; opacity: 0.9; line-height: 1.8; }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .fact-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    border-top: 4px solid var(--sea);
+    transition: transform 0.2s;
+  }
+  .fact-card:hover { transform: translateY(-4px); }
+  .fact-card .fact-icon { font-size: 32px; margin-bottom: 10px; display: block; }
+  .fact-card .fact-num {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--sea);
+    display: block;
+  }
+  .fact-card .fact-label { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+  .fact-card:nth-child(2) { border-top-color: var(--primary); }
+  .fact-card:nth-child(2) .fact-num { color: var(--primary); }
+  .fact-card:nth-child(3) { border-top-color: var(--accent); }
+  .fact-card:nth-child(3) .fact-num { color: var(--accent); }
+  .fact-card:nth-child(4) { border-top-color: #9b59b6; }
+  .fact-card:nth-child(4) .fact-num { color: #9b59b6; }
+
+  /* ===== TEXT SECTION ===== */
+  .text-block {
+    background: linear-gradient(180deg, #fffef8 0%, #f8fff8 100%);
+    border: 2px solid rgba(26,107,74,0.1);
+    border-radius: 16px;
+    padding: 28px 32px;
+    font-family: 'Amiri', serif;
+    font-size: 19px;
+    line-height: 2.4;
+    color: var(--text);
+    position: relative;
+  }
+  .text-block .part-label {
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    background: var(--primary);
+    padding: 3px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+  .text-block .part-label.sea { background: var(--sea); }
+
+  /* ===== TYPES OF TURTLES ===== */
+  .turtle-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .turtle-type {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    border: 2px solid rgba(27,127,168,0.15);
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: all 0.2s;
+  }
+  .turtle-type:hover { border-color: var(--sea); transform: translateX(-4px); }
+  .turtle-type .t-num {
+    background: linear-gradient(135deg, var(--sea), var(--sea-light));
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900;
+    flex-shrink: 0;
+  }
+  .turtle-type .t-name { font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+  .turtle-type .t-note { font-size: 11px; color: var(--text-light); margin-top: 3px; }
+
+  /* ===== PROGRESS STEPS ===== */
+  .steps-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .step-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--sand-dark);
+    margin: 4px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .step-dot.done { background: var(--primary); }
+  .step-dot.active { background: var(--accent); width: 28px; border-radius: 6px; }
+
+  /* ===== FOOTER ===== */
+  .lesson-footer {
+    background: var(--primary-dark);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+  }
+  .lesson-footer strong { color: var(--accent-light); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .header-content { padding: 28px 16px 70px; }
+    .card { padding: 20px; }
+    .text-display, .text-block { font-size: 17px; padding: 20px; }
+    .info-table th, .info-table td { padding: 10px 8px; font-size: 13px; }
+    .quiz-options { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-content">
+    <div class="header-badge">📚 مهاراتي في الكتابة – المحور الرابع</div>
+    <h1>كتابة مقطع تفسيري<br>ماذا أعرف عن...؟</h1>
+    <p class="header-sub">الدرس الثاني – صفحتا 119 و 120</p>
+    <div class="header-meta">
+      <span>🐟 سمكة الهامور</span>
+      <span>🐢 السلحفاة الخضراء</span>
+      <span>🏫 الصف الخامس</span>
+    </div>
+  </div>
+  <div class="header-waves"></div>
+</header>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showSection('s1', this)">
+    <span class="icon">📖</span> التعريف
+  </button>
+  <button class="nav-tab" onclick="showSection('s2', this)">
+    <span class="icon">🐟</span> ص119 – الهامور
+  </button>
+  <button class="nav-tab" onclick="showSection('s3', this)">
+    <span class="icon">🐢</span> ص120 – السلحفاة
+  </button>
+  <button class="nav-tab" onclick="showSection('s4', this)">
+    <span class="icon">✏️</span> التقويم
+  </button>
+</nav>
+
+<!-- ============================== -->
+<!-- SECTION 1: INTRO -->
+<!-- ============================== -->
+<section id="s1" class="section active">
+
+  <div class="card">
+    <div class="card-title"><div class="num">💡</div> ما هو المقطع التفسيري؟</div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:16px;">
+      <div style="background:linear-gradient(135deg,#f0faf5,#e0f5ec); border-radius:14px; padding:20px; text-align:center;">
+        <div style="font-size:40px; margin-bottom:10px;">📝</div>
+        <div style="font-size:15px; font-weight:700; color:var(--primary-dark); margin-bottom:8px;">التعريف</div>
+        <div style="font-size:13px; color:var(--text-light); line-height:1.8;">جزء من نص يُقدِّم معلومات علمية حقيقية عن موضوع ما بأسلوب واضح ومُنظَّم</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#fff8e8,#ffefc8); border-radius:14px; padding:20px; text-align:center;">
+        <div style="font-size:40px; margin-bottom:10px;">❓</div>
+        <div style="font-size:15px; font-weight:700; color:var(--primary-dark); margin-bottom:8px;">الأسئلة التي يُجيب عنها</div>
+        <div style="font-size:13px; color:var(--text-light); line-height:2;">ماذا هو؟ &nbsp;•&nbsp; أين يعيش؟<br>ماذا يأكل؟ &nbsp;•&nbsp; ما مميزاته؟</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#e8f0ff,#d0e0ff); border-radius:14px; padding:20px; text-align:center;">
+        <div style="font-size:40px; margin-bottom:10px;">🔤</div>
+        <div style="font-size:15px; font-weight:700; color:var(--primary-dark); margin-bottom:8px;">أسلوبه</div>
+        <div style="font-size:13px; color:var(--text-light); line-height:1.8;">يعتمد التقرير والحقائق لا الخيال، ويستخدم أدوات الربط للتماسك</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">⚖️</div> الفرق بين السردي والتفسيري</div>
+    <div style="overflow-x:auto;">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>وجه المقارنة</th>
+            <th>🗣️ النص السردي</th>
+            <th>📊 المقطع التفسيري</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>الهدف</td>
+            <td>رواية أحداث وقصة</td>
+            <td>تقديم معلومات علمية</td>
+          </tr>
+          <tr>
+            <td>الأسلوب</td>
+            <td>قصصي وتخيّلي</td>
+            <td>تقريري وحقيقي</td>
+          </tr>
+          <tr>
+            <td>المحتوى</td>
+            <td>أحداث وشخصيات ومشاعر</td>
+            <td>أرقام وحقائق وصفات</td>
+          </tr>
+          <tr>
+            <td>مثال في درسنا</td>
+            <td>زيارة محمية رأس الحد</td>
+            <td>معلومات السلحفاة الخضراء</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">🗺️</div> خريطة الدرس</div>
+    <div class="creature-grid">
+      <div class="creature-card" onclick="showSection('s2', document.querySelectorAll('.nav-tab')[1])">
+        <span class="badge">ص 119</span>
+        <span class="emoji">🐟</span>
+        <div class="name">سمكة الهامور</div>
+        <div class="name-en">Grouper</div>
+        <div style="margin-top:8px; font-size:11px; color:var(--primary); font-weight:700;">جدول المعلومات + المقطع</div>
+      </div>
+      <div class="creature-card" onclick="showSection('s3', document.querySelectorAll('.nav-tab')[2])">
+        <span class="badge" style="background:var(--sea);">ص 120</span>
+        <span class="emoji">🐢</span>
+        <div class="name">السلحفاة الخضراء</div>
+        <div class="name-en">الحمسة</div>
+        <div style="margin-top:8px; font-size:11px; color:var(--sea); font-weight:700;">توجيهات + المقطع التفسيري</div>
+      </div>
+      <div class="creature-card" onclick="showSection('s4', document.querySelectorAll('.nav-tab')[3])">
+        <span class="badge" style="background:var(--accent);">تقويم</span>
+        <span class="emoji">✏️</span>
+        <div class="name">أسئلة تفاعلية</div>
+        <div class="name-en">اختبر معلوماتك</div>
+        <div style="margin-top:8px; font-size:11px; color:var(--accent); font-weight:700;">أسئلة متنوعة</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================== -->
+<!-- SECTION 2: HAMOUR PAGE 119 -->
+<!-- ============================== -->
+<section id="s2" class="section">
+
+  <div class="intro-box">
+    <h2>🐟 سمكة الهامور – ص 119</h2>
+    <p>نشاط (1): نُنظِّم المعلومات المتعلقة بسمكة الهامور وفق الجدول، ثم نكتب مقطعاً تفسيرياً.</p>
+  </div>
+
+  <!-- HAMOUR TABLE -->
+  <div class="card">
+    <div class="card-title"><div class="num">1</div> جدول معلومات الهامور</div>
+    <div style="overflow-x:auto;">
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>الاسم العلمي</th>
+            <th>الطول</th>
+            <th>الوزن</th>
+            <th>اللون</th>
+            <th>الغذاء</th>
+            <th>مكان العيش</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="value-chip">Grouper</span></td>
+            <td><span class="value-chip">أقصاه 150 سم</span></td>
+            <td>
+              <span class="value-chip">من 1 إلى 20 كجم</span><br>
+              <span class="value-chip" style="margin-top:4px; background:#e8f5f0;">أقصاه 50 كجم</span>
+            </td>
+            <td><span class="value-chip">مختلف باختلاف الأنواع</span></td>
+            <td>
+              <span class="value-chip">أسماك صغيرة</span><br>
+              <span class="value-chip" style="margin-top:4px;">قشريات ورخويات</span>
+            </td>
+            <td>
+              <span class="value-chip">الأماكن الضحلة</span><br>
+              <span class="value-chip" style="margin-top:4px;">المناطق المرجانية</span><br>
+              <span class="value-chip" style="margin-top:4px;">قرب السواحل</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:16px; background:var(--sand); border-radius:12px; padding:14px 16px; font-size:13px; color:var(--primary-dark); font-weight:600; display:flex; gap:8px; align-items:flex-start;">
+      <span>📌</span>
+      المصدر: منشورات وزارة الزراعة والثروة السمكية – سلطنة عمان
+    </div>
+  </div>
+
+  <!-- HAMOUR TEXT -->
+  <div class="card">
+    <div class="card-title"><div class="num">2</div> المقطع التفسيري عن سمكة الهامور</div>
+    <div class="text-display">
+      <span class="text-section-label">المقطع التفسيري ✍️</span>
+      <p>
+        يُعدُّ <span class="highlight-green">الهامور</span> من أشهرِ الأسماكِ العُمانيةِ وأكثرِها قيمةً، واسمُهُ العلميُّ 
+        <span class="highlight-sea">Grouper</span>. 
+        يعيشُ هذا السمكُ في <span class="highlight-green">الأماكنِ الضحلةِ</span> القريبةِ من السواحلِ، 
+        وفي <span class="highlight-green">المناطقِ المرجانيةِ والصخريةِ</span> التي تُوفِّرُ له المأوى والغذاء.
+      </p>
+      <br>
+      <p>
+        يتغذَّى الهامورُ على <span class="highlight-green">الأسماكِ الصغيرةِ والقشرياتِ والرخوياتِ</span>. 
+        وهو سمكٌ كبيرُ الحجمِ؛ إذ يصلُ أقصى طولِهِ إلى 
+        <span class="highlight-num">150</span> سنتيمترًا، 
+        ويتراوحُ وزنُهُ بينَ <span class="highlight-num">كيلوجرامٍ واحدٍ</span> و<span class="highlight-num">عشرينَ كيلوجرامًا</span>، 
+        وقد بلغَ أقصى وزنٍ تمَّ تسجيلُهُ <span class="highlight-num">خمسينَ كيلوجرامًا</span>.
+      </p>
+      <br>
+      <p>
+        يتميَّزُ الهامورُ بشكلِهِ الجميلِ وألوانِهِ <span class="highlight-green">المتنوعةِ التي تختلفُ باختلافِ أنواعِهِ</span>، 
+        مما يجعلُهُ واحدًا من أبرزِ الكائناتِ البحريةِ في السواحلِ العُمانيةِ.
+      </p>
+    </div>
+  </div>
+
+  <!-- HAMOUR QUIZ PREP -->
+  <div class="card">
+    <div class="card-title"><div class="num">3</div> ملاحظة للمعلم – مكوّنات المقطع</div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap:12px;">
+      <div style="background:#f0faf5; border-radius:12px; padding:16px; border-right:4px solid var(--primary);">
+        <div style="font-size:13px; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">🟢 الجملة التعريفية</div>
+        <div style="font-size:12px; color:var(--text-light); line-height:1.7;">يُعدُّ الهامور من أشهر الأسماك العُمانية...</div>
+      </div>
+      <div style="background:#f0faf5; border-radius:12px; padding:16px; border-right:4px solid var(--sea);">
+        <div style="font-size:13px; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">🔵 الموطن والغذاء</div>
+        <div style="font-size:12px; color:var(--text-light); line-height:1.7;">المناطق المرجانية + الأسماك والقشريات</div>
+      </div>
+      <div style="background:#f0faf5; border-radius:12px; padding:16px; border-right:4px solid var(--accent);">
+        <div style="font-size:13px; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">🟡 الحجم والأرقام</div>
+        <div style="font-size:12px; color:var(--text-light); line-height:1.7;">150 سم • 1-20 كجم • أقصاه 50 كجم</div>
+      </div>
+      <div style="background:#f0faf5; border-radius:12px; padding:16px; border-right:4px solid #9b59b6;">
+        <div style="font-size:13px; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">🟣 الجملة الختامية</div>
+        <div style="font-size:12px; color:var(--text-light); line-height:1.7;">إبراز التميز والأهمية</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================== -->
+<!-- SECTION 3: TURTLE PAGE 120 -->
+<!-- ============================== -->
+<section id="s3" class="section">
+
+  <div class="turtle-intro">
+    <h2>🐢 السلحفاة الخضراء – ص 120</h2>
+    <p>نشاط (2): اكتب مقطعاً تفسيرياً عمَّا تعرفه عن السلحفاة الخضراء في البيئة العُمانية مستعيناً بالمعلومات في عمود التوجيهات.</p>
+  </div>
+
+  <!-- CONTEXT STORY -->
+  <div class="card">
+    <div class="card-title"><div class="num">🌙</div> السياق السردي – البداية</div>
+    <div class="text-block">
+      <div class="part-label sea">بداية سردية</div>
+      <p>
+        منذُ أسبوعٍ تقريبًا، زرتُ بصحبةِ أسرتي <span class="highlight-green">محميةَ رأسِ الحدِّ</span> للسلاحفِ؛ 
+        لنرصدَ حركةَ السلاحفِ في موسمِ تعشيشِها. 
+        كانَ الوقتُ <span class="highlight-sea">ليلًا</span>، وكانَ القمرُ منيرًا يسمحُ لنا برؤيةِ السلحفاةِ الكبيرةِ، 
+        وهي تجرُّ جسمَها بصعوبةٍ نحوَ الشاطئِ، لتحفرَ وتضعَ بيضَها، ثمَّ تتوِّجَهُ بالرملِ...
+        <br><br>
+        لقد كانَ منظرًا <span class="highlight-green">مدهشًا</span> أثارَ في نفسي فضولًا كبيرًا. 
+        وحالَ عودتي إلى البيتِ طلبتُ من أبي مساعدتي على أن أعرفَ أكثرَ عن السلاحفِ في السواحلِ العُمانيةِ، 
+        فشرعنا في البحثِ، وهذا أهمُّ ما توصَّلنا إليهِ:
+      </p>
+    </div>
+  </div>
+
+  <!-- FACTS GRID -->
+  <div class="card">
+    <div class="card-title"><div class="num">📊</div> الأرقام والحقائق – عمود التوجيهات</div>
+    <div class="facts-grid">
+      <div class="fact-card">
+        <span class="fact-icon">🐢</span>
+        <span class="fact-num">5</span>
+        <div class="fact-label">أنواع سلاحف في السواحل العُمانية</div>
+      </div>
+      <div class="fact-card">
+        <span class="fact-icon">4️⃣</span>
+        <span class="fact-num">4</span>
+        <div class="fact-label">أنواع تُعشِّش وتتغذى في السواحل</div>
+      </div>
+      <div class="fact-card">
+        <span class="fact-icon">📍</span>
+        <span class="fact-num">275+</span>
+        <div class="fact-label">موقعاً رُصدت فيه السلحفاة الخضراء</div>
+      </div>
+      <div class="fact-card">
+        <span class="fact-icon">🌱</span>
+        <span class="fact-num">20,000</span>
+        <div class="fact-label">سلحفاة خضراء مُقدَّرة في عُمان</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPES OF TURTLES -->
+  <div class="card">
+    <div class="card-title"><div class="num">🐢</div> أنواع السلاحف في السواحل العُمانية</div>
+    <div class="turtle-types">
+      <div class="turtle-type">
+        <div class="t-num">1</div>
+        <div>
+          <div class="t-name">السلحفاة الخضراء</div>
+          <div class="t-note">تُعرف في عُمان بـ "الحمسة" 🌟</div>
+        </div>
+      </div>
+      <div class="turtle-type">
+        <div class="t-num">2</div>
+        <div>
+          <div class="t-name">الشُّرَفاف</div>
+          <div class="t-note">تتغذى وتُعشِّش في السواحل</div>
+        </div>
+      </div>
+      <div class="turtle-type">
+        <div class="t-num">3</div>
+        <div>
+          <div class="t-name">الرِّيماني</div>
+          <div class="t-note">تتغذى وتُعشِّش في السواحل</div>
+        </div>
+      </div>
+      <div class="turtle-type">
+        <div class="t-num">4</div>
+        <div>
+          <div class="t-name">ريدلي الزيتونية</div>
+          <div class="t-note">تتغذى وتُعشِّش في السواحل</div>
+        </div>
+      </div>
+      <div class="turtle-type" style="border-style:dashed; opacity:0.7;">
+        <div class="t-num" style="background:var(--text-light);">5</div>
+        <div>
+          <div class="t-name">النوع الخامس</div>
+          <div class="t-note">يُشاهَد ولا يُعشِّش محلياً</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE ACTUAL TEXT -->
+  <div class="card">
+    <div class="card-title"><div class="num">✍️</div> النص الكامل – المقطع التفسيري عن السلحفاة الخضراء</div>
+    <div class="text-block">
+      <div class="part-label sea">البداية – سردية</div>
+      <p>
+        منذُ أسبوعٍ تقريبًا، زرتُ بصحبةِ أسرتي محميةَ رأسِ الحدِّ للسلاحفِ؛ لنرصدَ حركتَها في موسمِ تعشيشِها. كانَ الوقتُ ليلًا، وكانَ القمرُ منيرًا يُضيءُ المشهدَ العجيبَ، وهي تجرُّ أجسامَها الضخمةَ بصعوبةٍ نحوَ الشاطئِ لتضعَ بيضَها... لقد كانَ منظرًا مدهشًا.
+        <br><br>
+        وحالَ عودتي إلى البيتِ، شرعتُ بصحبةِ أبي في البحثِ عن معلوماتٍ حولَ السلاحفِ في السواحلِ العُمانيةِ، وهذا أهمُّ ما توصَّلنا إليهِ:
+      </p>
+    </div>
+
+    <div style="height:16px;"></div>
+
+    <div class="text-block">
+      <div class="part-label">المقطع التفسيري 📊</div>
+      <p>
+        تُعدُّ <span class="highlight-sea">السواحلُ العُمانيةُ</span> بيئةً آمنةً لأنواعِ السلاحفِ المهدَّدةِ بالانقراضِ، إذ يمكنُ مشاهدةُ <span class="highlight-num">خمسةِ أنواعٍ</span> منها في هذه السواحلِ، أربعةٌ منها تتغذَّى وتُعشِّشُ فيها، وهي: <span class="highlight-green">السلحفاةُ الخضراءُ، والشُّرَفافُ، والرِّيمانيُّ، وريدلي الزيتونيةُ</span>.
+      </p>
+      <br>
+      <p>
+        أمَّا <span class="highlight-sea">السلحفاةُ الخضراءُ</span> فهي أبرزُ هذه الأنواعِ وأكثرُها انتشارًا، وتُعرَفُ في عُمانَ باسمِ <span class="highlight-green">«الحَمسة»</span>. وقد رُصِدَت في أكثرَ من <span class="highlight-num">مئتينِ وخمسةٍ وسبعينَ موقعًا</span> على امتدادِ السواحلِ العُمانيةِ، ويُقدَّرُ عددُها بنحوِ <span class="highlight-num">عشرينَ ألفَ سلحفاةٍ</span>. وأشهرُ مناطقِ تعشيشِها <span class="highlight-green">شواطئُ رأسِ الحدِّ</span>، حيثُ تعودُ الإناثُ كلَّ عامٍ لوضعِ بيضِها في الرملِ الدافئِ.
+      </p>
+      <br>
+      <p>
+        وتتميَّزُ السلحفاةُ الخضراءُ بغذائِها النباتيِّ؛ إذ تتغذَّى على <span class="highlight-sea">الأعشابِ البحريةِ والطحالبِ</span>، خلافًا لبعضِ أنواعِ السلاحفِ الأخرى. وتبقى هذه السلاحفُ رمزًا من رموزِ الطبيعةِ العُمانيةِ الجميلةِ التي تستحقُّ الحمايةَ والرعايةَ.
+      </p>
+    </div>
+  </div>
+
+  <!-- WRITING ANALYSIS -->
+  <div class="card">
+    <div class="card-title"><div class="num">🔍</div> تحليل المقطع – ماذا استخدمنا؟</div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap:12px;">
+      <div style="background:#e8f5f0; border-radius:12px; padding:16px; text-align:center;">
+        <div style="font-size:24px; margin-bottom:6px;">🔗</div>
+        <div style="font-size:13px; font-weight:700; color:var(--primary-dark); margin-bottom:4px;">أدوات الربط</div>
+        <div style="font-size:12px; color:var(--text-light);">إذ / حيثُ / أمَّا / وتبقى</div>
+      </div>
+      <div style="background:#e8f0ff; border-radius:12px; padding:16px; text-align:center;">
+        <div style="font-size:24px; margin-bottom:6px;">🔢</div>
+        <div style="font-size:13px; font-weight:700; color:var(--primary-dark); margin-bottom:4px;">الأرقام العلمية</div>
+        <div style="font-size:12px; color:var(--text-light);">5 أنواع / 275 موقعاً / 20,000</div>
+      </div>
+      <div style="background:#fff5e8; border-radius:12px; padding:16px; text-align:center;">
+        <div style="font-size:24px; margin-bottom:6px;">📌</div>
+        <div style="font-size:13px; font-weight:700; color:var(--primary-dark); margin-bottom:4px;">الجملة التعريفية</div>
+        <div style="font-size:12px; color:var(--text-light);">تُعدُّ السواحل العُمانية بيئةً آمنةً...</div>
+      </div>
+      <div style="background:#f5e8ff; border-radius:12px; padding:16px; text-align:center;">
+        <div style="font-size:24px; margin-bottom:6px;">🏁</div>
+        <div style="font-size:13px; font-weight:700; color:var(--primary-dark); margin-bottom:4px;">الجملة الختامية</div>
+        <div style="font-size:12px; color:var(--text-light);">رمز من رموز الطبيعة العُمانية...</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================== -->
+<!-- SECTION 4: QUIZ -->
+<!-- ============================== -->
+<section id="s4" class="section">
+
+  <div class="score-bar">
+    <div>
+      <div class="score-info">درجتك الحالية</div>
+      <div class="score-val" id="score-display">0 / 8</div>
+    </div>
+    <div class="score-progress" style="flex:1; margin:0 16px;">
+      <div class="score-fill" id="score-fill" style="width:0%"></div>
+    </div>
+    <button onclick="resetQuiz()" style="background:var(--error); color:white; border:none; border-radius:10px; padding:10px 20px; font-family:'Cairo',sans-serif; font-size:13px; font-weight:700; cursor:pointer;">🔄 إعادة</button>
+  </div>
+
+  <!-- Q1 MCQ -->
+  <div class="quiz-question" id="q1">
+    <div class="quiz-q-text"><div class="quiz-q-num">1</div>ما الاسم العلمي لسمكة الهامور؟</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q1')"><span class="opt-letter">أ</span> Shark</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'correct','q1')"><span class="opt-letter">ب</span> Grouper</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q1')"><span class="opt-letter">ج</span> Tuna</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q1')"><span class="opt-letter">د</span> Salmon</button>
+    </div>
+    <div class="quiz-feedback" id="q1-fb"></div>
+  </div>
+
+  <!-- Q2 MCQ -->
+  <div class="quiz-question" id="q2">
+    <div class="quiz-q-text"><div class="quiz-q-num">2</div>ما أقصى طول تصل إليه سمكة الهامور؟</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q2')"><span class="opt-letter">أ</span> 80 سنتيمترًا</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q2')"><span class="opt-letter">ب</span> 200 سنتيمترًا</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'correct','q2')"><span class="opt-letter">ج</span> 150 سنتيمترًا</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q2')"><span class="opt-letter">د</span> 100 سنتيمترًا</button>
+    </div>
+    <div class="quiz-feedback" id="q2-fb"></div>
+  </div>
+
+  <!-- Q3 MCQ -->
+  <div class="quiz-question" id="q3">
+    <div class="quiz-q-text"><div class="quiz-q-num">3</div>بماذا تتغذى سمكة الهامور؟</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q3')"><span class="opt-letter">أ</span> الأعشاب البحرية فقط</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'correct','q3')"><span class="opt-letter">ب</span> الأسماك الصغيرة والقشريات والرخويات</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q3')"><span class="opt-letter">ج</span> الطحالب والنباتات</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q3')"><span class="opt-letter">د</span> الحشرات البحرية</button>
+    </div>
+    <div class="quiz-feedback" id="q3-fb"></div>
+  </div>
+
+  <!-- Q4 MCQ -->
+  <div class="quiz-question" id="q4">
+    <div class="quiz-q-text"><div class="quiz-q-num">4</div>بأيِّ اسم تُعرف السلحفاة الخضراء في عُمان؟</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q4')"><span class="opt-letter">أ</span> الغيلم</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q4')"><span class="opt-letter">ب</span> الشُّرَفاف</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'correct','q4')"><span class="opt-letter">ج</span> الحمسة</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q4')"><span class="opt-letter">د</span> الريماني</button>
+    </div>
+    <div class="quiz-feedback" id="q4-fb"></div>
+  </div>
+
+  <!-- Q5 MCQ -->
+  <div class="quiz-question" id="q5">
+    <div class="quiz-q-text"><div class="quiz-q-num">5</div>كم عدد أنواع السلاحف التي يمكن مشاهدتها في السواحل العُمانية؟</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q5')"><span class="opt-letter">أ</span> ثلاثة أنواع</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q5')"><span class="opt-letter">ب</span> أربعة أنواع</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'correct','q5')"><span class="opt-letter">ج</span> خمسة أنواع</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q5')"><span class="opt-letter">د</span> سبعة أنواع</button>
+    </div>
+    <div class="quiz-feedback" id="q5-fb"></div>
+  </div>
+
+  <!-- Q6 MCQ -->
+  <div class="quiz-question" id="q6">
+    <div class="quiz-q-text"><div class="quiz-q-num">6</div>ما أشهر منطقة لتعشيش السلحفاة الخضراء في عُمان؟</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q6')"><span class="opt-letter">أ</span> شواطئ مسقط</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'correct','q6')"><span class="opt-letter">ب</span> شواطئ رأس الحد</button>
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q6')"><span class="opt-letter">ج</span> شواطئ صلالة</span></button>
+      <button class="quiz-option" onclick="checkMCQ(this,'wrong','q6')"><span class="opt-letter">د</span> شواطئ السيب</button>
+    </div>
+    <div class="quiz-feedback" id="q6-fb"></div>
+  </div>
+
+  <!-- Q7 FILL -->
+  <div class="quiz-question" id="q7">
+    <div class="quiz-q-text"><div class="quiz-q-num">7</div>أكمل: رُصدت السلحفاة الخضراء في أكثر من ________ موقعاً في عُمان.</div>
+    <input type="text" class="fill-input" id="q7-input" placeholder="اكتب الإجابة هنا...">
+    <button class="check-btn" onclick="checkFill('q7','275')">✔ تحقق</button>
+    <div class="quiz-feedback" id="q7-fb"></div>
+  </div>
+
+  <!-- Q8 FILL -->
+  <div class="quiz-question" id="q8">
+    <div class="quiz-q-text"><div class="quiz-q-num">8</div>تتغذى السلحفاة الخضراء على ________ و ________.</div>
+    <input type="text" class="fill-input" id="q8-input" placeholder="اكتب نوعَين من الغذاء...">
+    <button class="check-btn" onclick="checkFillFree('q8')">✔ تحقق</button>
+    <div class="quiz-feedback" id="q8-fb"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="final-result" style="display:none;">
+    <div class="card" style="text-align:center; background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:white;">
+      <div style="font-size:64px; margin-bottom:12px;" id="result-emoji">🏆</div>
+      <div style="font-family:'Amiri',serif; font-size:28px; font-weight:700; margin-bottom:8px;" id="result-title">أحسنت!</div>
+      <div style="font-size:16px; opacity:0.9;" id="result-msg">لقد أجبت على جميع الأسئلة</div>
+      <div style="font-size:40px; font-weight:900; margin-top:16px; color:var(--accent-light);" id="result-score"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="lesson-footer">
+  <strong>مادة: لغتي الجميلة – الصف الخامس الأساسي</strong> &nbsp;|&nbsp;
+  المحور الرابع: علوم واكتشافات &nbsp;|&nbsp;
+  الدرس الثاني: كتابة مقطع تفسيري &nbsp;|&nbsp;
+  الفصل الدراسي الثاني 2024-2025م
+</footer>
+
+<script>
+  // ===== TAB NAV =====
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (btn) btn.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // ===== SCORE =====
+  let score = 0;
+  let answered = {};
+  const totalQ = 8;
+
+  function updateScore() {
+    document.getElementById('score-display').textContent = score + ' / ' + totalQ;
+    document.getElementById('score-fill').style.width = (score / totalQ * 100) + '%';
+    if (Object.keys(answered).length === totalQ) showFinalResult();
+  }
+
+  function showFinalResult() {
+    const el = document.getElementById('final-result');
+    el.style.display = 'block';
+    const pct = score / totalQ;
+    let emoji, title, msg;
+    if (pct === 1) { emoji='🏆'; title='ممتاز! أحسنت جداً'; msg='أجبت على جميع الأسئلة بشكل صحيح 🌟'; }
+    else if (pct >= 0.75) { emoji='🥇'; title='جيد جداً!'; msg='إجاباتك صحيحة في معظمها'; }
+    else if (pct >= 0.5) { emoji='👍'; title='جيد!'; msg='يمكنك المراجعة لتحسين درجتك'; }
+    else { emoji='📚'; title='راجع الدرس مجدداً'; msg='اقرأ المعلومات ثم أعد المحاولة'; }
+    document.getElementById('result-emoji').textContent = emoji;
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-msg').textContent = msg;
+    document.getElementById('result-score').textContent = score + ' / ' + totalQ;
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  // ===== MCQ =====
+  function checkMCQ(btn, result, qId) {
+    if (answered[qId]) return;
+    answered[qId] = true;
+    const opts = btn.closest('.quiz-options').querySelectorAll('.quiz-option');
+    opts.forEach(o => { o.onclick = null; o.style.cursor = 'default'; });
+    btn.classList.add(result);
+    const fb = document.getElementById(qId + '-fb');
+    fb.classList.add('show');
+    if (result === 'correct') {
+      score++;
+      fb.classList.add('success');
+      fb.innerHTML = '✅ إجابة صحيحة! أحسنت.';
+      // highlight correct
+      opts.forEach(o => {
+        if (o !== btn) o.style.opacity = '0.4';
+      });
+    } else {
+      fb.classList.add('fail');
+      fb.innerHTML = '❌ إجابة خاطئة. ابحث عن الإجابة الصحيحة في باقي الخيارات.';
+      // show correct
+      opts.forEach(o => {
+        if (o !== btn) {
+          const ev = o.getAttribute('onclick');
+          if (ev && ev.includes("'correct'")) o.classList.add('correct');
+          else o.style.opacity = '0.4';
+        }
+      });
+    }
+    updateScore();
+  }
+
+  // ===== FILL =====
+  function checkFill(qId, answer) {
+    if (answered[qId]) return;
+    const inp = document.getElementById(qId + '-input');
+    const val = inp.value.trim();
+    const fb = document.getElementById(qId + '-fb');
+    fb.classList.add('show');
+    answered[qId] = true;
+    inp.readOnly = true;
+    if (val === answer || val === '٢٧٥' || val.includes('275') || val.includes('مائتين وخمسة وسبعين') || val.includes('مئتين')) {
+      inp.classList.add('correct');
+      fb.classList.add('success');
+      fb.innerHTML = '✅ صحيح تماماً! رُصدت في أكثر من 275 موقعاً.';
+      score++;
+    } else {
+      inp.classList.add('wrong');
+      fb.classList.add('fail');
+      fb.innerHTML = '❌ الإجابة الصحيحة: 275 موقعاً.';
+    }
+    updateScore();
+  }
+
+  function checkFillFree(qId) {
+    if (answered[qId]) return;
+    const inp = document.getElementById(qId + '-input');
+    const val = inp.value.trim().toLowerCase();
+    const fb = document.getElementById(qId + '-fb');
+    fb.classList.add('show');
+    answered[qId] = true;
+    inp.readOnly = true;
+    const keywords = ['أعشاب','طحالب','عشب','نبات'];
+    const hasKeyword = keywords.some(k => val.includes(k));
+    if (hasKeyword) {
+      inp.classList.add('correct');
+      fb.classList.add('success');
+      fb.innerHTML = '✅ ممتاز! تتغذى على الأعشاب البحرية والطحالب.';
+      score++;
+    } else {
+      inp.classList.add('wrong');
+      fb.classList.add('fail');
+      fb.innerHTML = '❌ الإجابة الصحيحة: الأعشاب البحرية والطحالب.';
+    }
+    updateScore();
+  }
+
+  // ===== RESET =====
+  function resetQuiz() {
+    score = 0; answered = {};
+    updateScore();
+    document.getElementById('final-result').style.display = 'none';
+    // reset MCQ
+    document.querySelectorAll('.quiz-option').forEach(o => {
+      o.classList.remove('correct','wrong');
+      o.style.opacity = '1';
+      o.style.cursor = 'pointer';
+    });
+    // re-bind MCQ
+    const qs = ['q1','q2','q3','q4','q5','q6'];
+    const answers = ['wrong','correct','wrong','wrong','wrong','wrong',
+                     'wrong','wrong','correct','wrong','wrong','correct',
+                     'wrong','wrong','correct','wrong','wrong','correct'];
+    // simpler: just reload the onclick
+    const optSets = [
+      ['wrong','correct','wrong','wrong'],
+      ['wrong','wrong','correct','wrong'],
+      ['wrong','correct','wrong','wrong'],
+      ['wrong','wrong','correct','wrong'],
+      ['wrong','wrong','correct','wrong'],
+      ['wrong','correct','wrong','wrong'],
+    ];
+    qs.forEach((qId, qi) => {
+      const opts = document.querySelectorAll('#' + qId + ' .quiz-option');
+      opts.forEach((o, oi) => {
+        const ans = optSets[qi][oi];
+        o.onclick = function() { checkMCQ(this, ans, qId); };
+      });
+      const fb = document.getElementById(qId + '-fb');
+      fb.classList.remove('show','success','fail');
+      fb.innerHTML = '';
+    });
+    // reset fills
+    ['q7','q8'].forEach(qId => {
+      const inp = document.getElementById(qId + '-input');
+      inp.value = '';
+      inp.readOnly = false;
+      inp.classList.remove('correct','wrong');
+      const fb = document.getElementById(qId + '-fb');
+      fb.classList.remove('show','success','fail');
+      fb.innerHTML = '';
+    });
+  }
+</script>
+</body>
+</html>
